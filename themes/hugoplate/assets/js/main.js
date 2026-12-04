@@ -43,6 +43,44 @@
     "Espace": ["Dépôt sauvage", "Besoin d'élagage", "Besoin de fauchage", "Besoin de nettoyage"]
   };
 
+  // Invitation à installer l'application (PWA) sur la page de signalement
+  // ----------------------------------------
+  const installBlock = document.getElementById("install-app");
+  if (installBlock) {
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+    if (!isStandalone) {
+      if (isIos) {
+        // Safari iOS ne propose pas d'invite d'installation : on affiche la marche à suivre
+        installBlock.classList.remove("hidden");
+        document.getElementById("install-app-ios").classList.remove("hidden");
+      } else {
+        const installButton = document.getElementById("install-app-button");
+        let deferredPrompt = null;
+
+        window.addEventListener("beforeinstallprompt", (event) => {
+          event.preventDefault();
+          deferredPrompt = event;
+          installBlock.classList.remove("hidden");
+          installButton.classList.remove("hidden");
+        });
+
+        installButton.addEventListener("click", async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBlock.classList.add("hidden");
+        });
+
+        window.addEventListener("appinstalled", () => installBlock.classList.add("hidden"));
+      }
+    }
+  }
+
   const signalerElement = document.getElementById('signaler');
   if (signalerElement) {
 

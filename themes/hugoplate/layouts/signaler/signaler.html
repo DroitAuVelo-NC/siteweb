@@ -1,6 +1,11 @@
 {{ define "main" }}
 <section class="container mx-auto py-10">
     <h2 class="text-2xl font-bold mb-4">Signaler une amélioration ou un point noir</h2>
+    <div id="install-app" class="hidden mb-4 rounded border p-4">
+        <p>Installez l'application sur votre téléphone pour signaler en un geste depuis votre écran d'accueil.</p>
+        <button id="install-app-button" type="button" class="hidden bg-blue-500 text-white px-4 py-2 rounded mt-2">Installer l'application</button>
+        <p id="install-app-ios" class="hidden mt-2">Sur iPhone : touchez le bouton <strong>Partager</strong> de Safari puis <strong>« Sur l'écran d'accueil »</strong>.</p>
+    </div>
     <section>
         <div id="map_signalement" class="mt-4 rounded border min-h-[300px]"></div>
     </section>
