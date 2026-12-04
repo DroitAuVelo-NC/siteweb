@@ -1,0 +1,44 @@
+{{- /*
+  Surcharge du manifest du module gethugothemes/hugo-modules/pwa.
+  L'application installée ouvre directement le formulaire de signalement.
+*/ -}}
+{
+  "name": "{{ site.Title }}",
+  "short_name": "Signaler DAV NC",
+  "description": "Signaler un point noir ou une amélioration pour les cyclistes en Nouvelle-Calédonie",
+  "lang": "{{ site.Language.LanguageCode | default `fr-fr` }}",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "{{ site.BaseURL | absURL }}",
+  "start_url": "{{ `signaler/` | absURL }}?utm_source=web_app_manifest",
+  "background_color": "{{ site.Params.variables.body_color | default `#fff` }}",
+  "theme_color": "{{ site.Params.variables.color_primary | default `#000` }}",
+  "shortcuts": [
+    {
+      "name": "Signaler un point noir",
+      "short_name": "Signaler",
+      "url": "{{ `signaler/` | absURL }}?utm_source=web_app_shortcut"
+    },
+    {
+      "name": "Site Droit au vélo NC",
+      "short_name": "Accueil",
+      "url": "{{ site.BaseURL | absURL }}?utm_source=web_app_shortcut"
+    }
+  ]
+  {{- $icon := site.Params.favicon }}
+  {{- if and $icon (fileExists (add `assets/` $icon)) }}
+  {{- $icon := resources.Get $icon }}
+  ,"icons": [
+    {{- range $i, $size := slice 48 72 96 144 192 512 }}
+    {{- $img := $icon.Resize (printf "%dx%d png" $size $size) }}
+    {{- if $i }},{{ end }}
+    {
+      "src": "{{ $img.RelPermalink }}",
+      "sizes": "{{ $size }}x{{ $size }}",
+      "type": "image/png"{{ if eq $size 192 }},
+      "purpose": "any maskable"{{ end }}
+    }
+    {{- end }}
+  ]
+  {{- end }}
+}
