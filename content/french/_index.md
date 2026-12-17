@@ -36,9 +36,9 @@ features:
       - "Festival de films sur le vélo ;"
       - "Fête du vélo, balades à vélo."
     button:
-      enable: false
-      label: "Get Started Now"
-      link: "https://github.com/zeon-studio/hugoplate"
+      enable: true
+      label: "Voir le bilan 2026"
+      link: "/blog/bilan-2026/"
 
   - title: "Campagne de sensibilisation"
     image: "/images/service-3.png"

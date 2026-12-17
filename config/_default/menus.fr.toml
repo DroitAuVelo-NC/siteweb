@@ -16,6 +16,11 @@ name = "Signaler un point noir"
 url = "/signaler-promo"
 weight = 3
 
+[[main]]
+name = "Actualités"
+url = "/blog"
+weight = 4
+
 # [[main]]
 # weight = 4
 # name = "Pages"
