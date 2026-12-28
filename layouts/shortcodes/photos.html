@@ -1,0 +1,42 @@
+{{- /*
+  Rangée de photos légendées, à hauteur égale et sans recadrage.
+  Lit un groupe de `photos` du front matter de la page :
+    photos:
+      plaidoyer:
+        - image: "images/bilan-2026/charte-velo.jpg" # relatif à assets/
+          alt: "Description de la photo"
+          legende: "Texte affiché sous la photo"
+  Usage dans le contenu : {{< photos "plaidoyer" >}}
+  Une photo n'est jamais affichée au-delà de sa largeur d'origine.
+*/ -}}
+{{ $groupe := .Get 0 }}
+{{ $photos := index (.Page.Params.photos | default dict) $groupe }}
+{{ if not $photos }}
+  {{ errorf "shortcode photos : groupe %q introuvable (%s)" $groupe .Position }}
+{{ end }}
+<div class="not-prose my-8 flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-start sm:gap-4">
+  {{ range $photos }}
+    {{ $source := resources.Get .image }}
+    {{ if not $source }}
+      {{ errorf "shortcode photos : image %q introuvable (%s)" .image $.Position }}
+    {{ else }}
+      {{ $largeur := math.Min $source.Width 900 | int }}
+      {{ $photo := $source.Resize (printf "%dx webp q82" $largeur) }}
+      <figure
+        class="w-full sm:w-auto sm:basis-0"
+        style="flex-grow: {{ div (float $photo.Width) $photo.Height }}; max-width: {{ $photo.Width }}px">
+        <img
+          class="h-auto w-full rounded"
+          src="{{ $photo.RelPermalink }}"
+          width="{{ $photo.Width }}"
+          height="{{ $photo.Height }}"
+          alt="{{ .alt }}"
+          loading="lazy"
+          decoding="async" />
+        {{ with .legende }}
+          <figcaption class="mt-2 text-center text-sm">{{ . }}</figcaption>
+        {{ end }}
+      </figure>
+    {{ end }}
+  {{ end }}
+</div>

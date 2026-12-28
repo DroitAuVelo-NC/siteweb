@@ -22,6 +22,33 @@ chiffres:
     libelle: "ateliers de remise en selle « Elles en selle »"
   - valeur: "2"
     libelle: "écoles formées au Savoir Rouler à Vélo"
+
+photos:
+  plaidoyer:
+    - image: "images/bilan-2026/charte-velo.jpg"
+      alt: "Un homme signe un document posé sur une table pliante, entouré de trois personnes et de vélos"
+      legende: "Signature de la charte vélo"
+    - image: "images/bilan-2026/rencontre-municipales.jpg"
+      alt: "Une quinzaine de personnes, dont des cyclistes casqués, discutent en cercle sur un parking arboré"
+      legende: "Rencontre pendant la campagne des municipales"
+  elles-en-selle:
+    - image: "images/bilan-2026/elles-en-selle.jpg"
+      alt: "Neuf femmes présentent leur attestation derrière trois vélos blancs"
+      legende: "Remise des attestations « Elles en selle »"
+  ateliers:
+    - image: "images/bilan-2026/autoreparation.jpg"
+      alt: "Un bénévole et une participante réparent ensemble un vélo sous une halle"
+      legende: "Atelier d'autoréparation à l'Anse Vata"
+    - image: "images/bilan-2026/bourse-aux-velos.jpg"
+      alt: "Des personnes s'affairent autour de vélos sous des tentes, à côté du drapeau de Droit au vélo NC"
+      legende: "Bourse aux vélos"
+    - image: "images/bilan-2026/mecanique-village-jeunes.jpg"
+      alt: "Trois personnes règlent la roue avant d'un vélo fixé sur un pied d'atelier"
+      legende: "Formation mécanique au Vill'âge des Jeunes"
+  province-nord:
+    - image: "images/bilan-2026/mecanique-province-nord.jpg"
+      alt: "Trois participantes accroupies travaillent sur la transmission d'un vélo"
+      legende: "Formation mécanique pour la province Nord, à Koné"
 ---
 
 Campagnes électorales, ateliers de remise en selle, bourses aux vélos, formations, comptages : en 2026, les bénévoles et l'équipe de Droit au vélo NC ont été présents toute l'année sur le terrain. Retour sur douze mois d'actions.
@@ -37,11 +64,17 @@ Campagnes électorales, ateliers de remise en selle, bourses aux vélos, formati
 - **Municipales** : vidéos de campagne, rencontres avec les candidats, signature de la charte vélo et balade presse le 5 mars.
 - **Provinciales** : poursuite de ce travail en lien avec le Mouvement Climat Calédonie (MCC).
 
+{{< photos "plaidoyer" >}}
+
 ## Remise en selle et circulation des vélos
 
 - **Elles en selle** : présence au Salon des femmes, quatre ateliers de remise en selle et une formation mécanique au féminin le 28 novembre.
 - **Bourses aux vélos et ateliers d'autoréparation** : à Rivière-Salée, lors de l'ouverture du NéoBus le 20 septembre, à la Case Utile de Kaméré, à La Calédonienne et au Big Up Spot avec l'ADAMIC le 12 décembre.
 - **Prêt de vélos avec le Vill'âge des Jeunes** : achat des vélos et deux formations mécanique, les 24 juin et 27 octobre.
+
+{{< photos "elles-en-selle" >}}
+
+{{< photos "ateliers" >}}
 
 ## Former les enfants et les adhérents
 
@@ -57,6 +90,8 @@ L'association est aussi intervenue à la demande de collectivités et d'établis
 - journée écomobilité de l'Université de la Nouvelle-Calédonie ;
 - intervention au lycée du Mont-Dore ;
 - deux bourses aux vélos pour la Ville de Nouméa, dans le cadre de la SERD.
+
+{{< photos "province-nord" >}}
 
 Et tout au long de l'année :
 
