@@ -182,7 +182,7 @@
 
     async function sendData(payload) {
         try {
-            const response = await fetch("https://white-truth-2869.droitauvelo-nc.workers.dev", {
+            const response = await fetch("https://signalement.droitauvelo-nc-bbd.workers.dev", {
                 method: "POST",
                 body: JSON.stringify(payload),
                 headers: { "Content-Type": "application/json" }
@@ -196,11 +196,13 @@
                     <a class='btn btn-outline-primary' href='/signaler-promo'>Retour à la page de signalement</a>.`;
                 document.getElementById("signaler").reset();
             } else {
-                alert("Une erreur s'est produite lors de l'envoi du signalement.");
+                confirmationModal.classList.add("hidden");
+                alert(`${result.message || "Une erreur s'est produite lors de l'envoi du signalement"}. Votre saisie est conservée, vous pouvez réessayer.`);
             }
         } catch (err) {
             console.error("Erreur réseau :", err);
-            alert("Une erreur s'est produite lors de l'envoi.");
+            confirmationModal.classList.add("hidden");
+            alert("Une erreur s'est produite lors de l'envoi. Votre saisie est conservée, vous pouvez réessayer.");
         }
     }
 });
