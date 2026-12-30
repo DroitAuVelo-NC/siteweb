@@ -26,6 +26,10 @@
             <input type="checkbox" id="keepmeupdate" name="keepmeupdate" value="oui" class="form-checkbox">
             Je souhaite être informé(e) de l'évolution du signalement ?
         </label>
+        {{ with site.Params.turnstile_sitekey }}
+        <div class="cf-turnstile mt-4" data-sitekey="{{ . }}" data-language="fr" data-theme="light"></div>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        {{ end }}
         <button type="submit" class="mt-4 bg-green-500 text-white px-4 py-2 rounded">Envoyer le signalement</button>
     </form>
 

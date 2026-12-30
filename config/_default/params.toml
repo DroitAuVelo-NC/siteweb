@@ -21,6 +21,8 @@ theme_default = "system" # available options [light/dark/system]
 mainSections = ["blog"]
 # contact form action
 contact_form_action = "https://forms.un-static.com/forms/eb852258be2e7095ea1bcec2bbe33f27cbf8b108" # contact form works with [https://airform.io/] or [https://formspree.io]
+# clé publique Turnstile (anti-robot du formulaire de signalement), désactivé si vide
+turnstile_sitekey = ""
 # google tag manager, see https://developers.google.com/tag-manager/
 google_tag_manager = "G-KRGM8VKCWN" # example: G-XXXXXXXXXX
 google_adsense = ""     # example: ca-pub-xxxxxxxxxxxxxxxx

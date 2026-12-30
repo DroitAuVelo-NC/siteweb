@@ -148,6 +148,14 @@
         return;
     }
 
+    // Jeton anti-robot Turnstile, à usage unique (absent si aucune clé n'est configurée)
+    const turnstileWidget = signalerElement.querySelector(".cf-turnstile");
+    const turnstileToken = turnstileWidget ? window.turnstile?.getResponse() : "";
+    if (turnstileWidget && !turnstileToken) {
+        alert("La vérification anti-robot n'est pas terminée. Patientez quelques secondes puis réessayez. Si cela persiste, désactivez votre bloqueur de publicité pour ce site.");
+        return;
+    }
+
     confirmationModal.classList.remove("hidden");
 
     // Prepare common data
@@ -185,7 +193,7 @@
             const response = await fetch("https://signalement.droitauvelo-nc-bbd.workers.dev", {
                 method: "POST",
                 body: JSON.stringify(payload),
-                headers: { "Content-Type": "application/json" }
+                headers: { "Content-Type": "application/json", ...(turnstileToken && { "X-Turnstile-Token": turnstileToken }) }
             });
 
             const result = await response.json();
@@ -203,6 +211,8 @@
             console.error("Erreur réseau :", err);
             confirmationModal.classList.add("hidden");
             alert("Une erreur s'est produite lors de l'envoi. Votre saisie est conservée, vous pouvez réessayer.");
+        } finally {
+            if (turnstileWidget) window.turnstile.reset();
         }
     }
 });
